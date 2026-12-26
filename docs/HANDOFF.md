@@ -45,3 +45,11 @@ node tools/publish-app.mjs jp-noshi-guide --publish --queue
 - 本機檔案完整可預覽與離線使用（`node tools/preview.mjs`）。
 - `webApps` 公關窗口消化佇列進行首次收錄時，請為 `jp-noshi-guide` 加上 `data-region="JP"` 與 `Beta` 標籤。
 - 未來由 `Beta` 轉正式版前，須通過 5 角色黑盒假人驗貨（Persona QA）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T08:43:45.198Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/jp-noshi-guide（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/jp-noshi-guide/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs jp-noshi-guide --sync --queue` 投遞至 `webApps` 待合批收錄。
