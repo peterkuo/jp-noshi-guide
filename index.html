@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Quick lookup for Japanese wedding & funeral cash etiquette (goshugi / koden), mizuhiki knot type, envelope inscription, and full-screen traditional Daiji Kanji vertical writing guide.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JP Noshi Guide — Wedding & Funeral Envelope Etiquette">
+  <meta property="og:description" content="Japanese wedding & funeral cash etiquette, mizuhiki knots, inscriptions, and full-screen Daiji Kanji vertical writing guide.">
+  <title>JP Noshi Guide</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title-group">
+        <strong data-text="appTitle" dir="auto">JP Noshi Guide</strong>
+        <span class="version-line" dir="ltr"><small id="version"></small><small class="byline"> · Beta by TaiOne</small></span>
+      </div>
+      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+    </header>
+
+    <nav class="occasion-tabs" id="occasionTabs" role="tablist" aria-label="Occasion">
+      <button id="occWedding" type="button" role="tab" class="tab-btn active" data-occ="wedding" data-text="occWedding" aria-selected="true">Wedding</button>
+      <button id="occCelebration" type="button" role="tab" class="tab-btn" data-occ="celebration" data-text="occCelebration" aria-selected="false">Celebration</button>
+      <button id="occFuneral" type="button" role="tab" class="tab-btn" data-occ="funeral" data-text="occFuneral" aria-selected="false">Funeral</button>
+      <button id="occMemorial" type="button" role="tab" class="tab-btn" data-occ="memorial" data-text="occMemorial" aria-selected="false">Memorial</button>
+    </nav>
+
+    <section class="controls-panel" aria-label="Options">
+      <div class="select-row">
+        <label class="field">
+          <span class="field-label" data-text="labelRelation">Relationship</span>
+          <select id="relation"></select>
+        </label>
+        <label class="field" id="sectField">
+          <span class="field-label" data-text="labelSect">Religion / Sect</span>
+          <select id="sect"></select>
+        </label>
+      </div>
+      <div class="amount-row">
+        <div class="amount-header">
+          <span class="field-label" data-text="labelAmount">Amount (JPY)</span>
+          <div class="custom-amount">
+            <span class="yen-sign" aria-hidden="true">¥</span>
+            <input id="customAmount" type="number" inputmode="numeric" min="1000" max="999000" step="1000" value="30000" aria-label="Amount in yen">
+            <span class="yen-unit" data-text="yenUnit">JPY</span>
+          </div>
+        </div>
+        <div class="amount-chips" id="amountChips"></div>
+      </div>
+    </section>
+
+    <section class="guide-card" id="guideCard" aria-live="polite">
+      <div class="envelope-stage">
+        <div class="envelope-paper" id="envelopePreview">
+          <div class="noshi-mark" id="noshiMark" aria-hidden="true"></div>
+          <div class="inscription-wrap">
+            <span class="inscription-text" id="previewInscription">寿</span>
+          </div>
+          <div class="mizuhiki-wrap" id="mizuhikiSvg" aria-hidden="true"></div>
+          <div class="sender-hint" id="previewSender">氏名</div>
+        </div>
+        <div class="badge-row" id="etiquetteBadges"></div>
+      </div>
+
+      <div class="etiquette-details">
+        <div class="daiji-box">
+          <span class="field-label" data-text="labelDaiji">Inner Envelope Amount (Daiji)</span>
+          <div class="daiji-row">
+            <output id="daijiValue" class="daiji-text" dir="ltr">金 参萬円也</output>
+            <button id="copyDaiji" type="button" class="btn-secondary" data-text="copy">Copy</button>
+          </div>
+          <p id="amountWarning" class="warning-note" hidden></p>
+        </div>
+
+        <dl class="rules-list" id="rulesList"></dl>
+
+        <div class="action-bar">
+          <button id="openWriteGuide" type="button" class="btn-primary" data-text="openGuide">Full-Screen Writing Guide</button>
+          <button id="shareGuide" type="button" class="btn-secondary" data-text="share">Share</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="disclaimer" data-text="disclaimer"></p>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="help-lang">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+    <h3 data-text="helpRegionTitle">Japan Etiquette Reference (JP)</h3>
+    <p data-text="helpHowTo"></p>
+    <p data-text="helpDaijiNote"></p>
+    <p class="help-disclaimer" data-text="helpDisclaimer"></p>
+    <p class="help-source" data-text="helpSource"></p>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="jp-noshi-guide.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=jp-noshi-guide&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <dialog id="writeDialog" class="write-dialog" aria-labelledby="writeGuideTitle">
+    <div class="write-header">
+      <h2 id="writeGuideTitle" data-text="writeTitle">Vertical Writing Guide</h2>
+      <div class="write-tools">
+        <button id="toggleGrid" type="button" class="btn-chip" aria-pressed="true" data-text="gridToggle">Grid</button>
+        <button id="closeWrite" type="button" class="btn-close" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div class="sheet-tabs" id="sheetTabs" role="tablist">
+      <button id="sheetOuter" type="button" role="tab" class="tab-btn active" data-sheet="outer" data-text="sheetOuter" aria-selected="true">Outer Front</button>
+      <button id="sheetInnerFront" type="button" role="tab" class="tab-btn" data-sheet="innerFront" data-text="sheetInnerFront" aria-selected="false">Inner Front</button>
+      <button id="sheetInnerBack" type="button" role="tab" class="tab-btn" data-sheet="innerBack" data-text="sheetInnerBack" aria-selected="false">Inner Back</button>
+    </div>
+    <div class="write-canvas-wrap">
+      <div class="write-canvas show-grid" id="writeCanvas"></div>
+    </div>
+    <div class="write-footer">
+      <span class="write-meta" id="writeMeta" dir="ltr"></span>
+      <button id="copyWriteDaiji" type="button" class="btn-primary" data-text="copy">Copy</button>
+    </div>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
