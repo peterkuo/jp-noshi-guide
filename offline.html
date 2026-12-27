@@ -34,6 +34,7 @@
   --accent: #3d434a;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 :root { --top-gap: 40px; }
 @supports (height: 1svh) {
   :root { --top-gap: clamp(32px, 5svh, 58px); }
@@ -917,7 +918,7 @@ SOFTWARE.</pre></details>
 
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
