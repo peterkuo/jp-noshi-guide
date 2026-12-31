@@ -60,7 +60,8 @@ const messages = {
     "helpHowTo": "Choose an occasion, your relationship (or religion for funerals), and an amount. Check the mizuhiki knot, bill rules, and tap Full-Screen Writing Guide to copy traditional vertical Kanji (Daiji) by hand.",
     "helpDaijiNote": "Traditional Daiji numerals (壱, 弐, 参, 伍, 拾, 阡, 萬) prevent tampering on cash envelopes. Odd numbers are preferred for weddings; 4 (death) and 9 (suffering) are avoided.",
     "helpDisclaimer": "Disclaimer: Information is stored locally in your browser only and provided for general cultural reference in Japan (JP). It does not constitute formal legal, tax, or religious advice.",
-    "helpSource": "Reference basis: Standard Japanese ceremonial etiquette (Kankon-sosai / Daiji numeral convention)."
+    "helpSource": "Reference basis: Standard Japanese ceremonial etiquette (Kankon-sosai / Daiji numeral convention).",
+    "shareApp": "Share this app"
   },
   "ja": {
     "name": "日本語",
@@ -121,7 +122,8 @@ const messages = {
     "helpHowTo": "用途（結婚・一般祝・葬儀・法要）と間柄を選ぶと、金額相場・水引・表書き・お札の向きを即座に表示します。「縦書き手本を全画面表示」を押すと、大字（壱・弐・参・萬）をマス目付きで書き写せます。",
     "helpDaijiNote": "中袋の金額には改ざん防止のため旧字体の大字（壱・弐・参・伍・拾・阡・萬）を用います。慶事は割り切れない奇数（3万・5万等）が基本で、4（死）・9（苦）は避けます。",
     "helpDisclaimer": "免責事項：表示される金額・マナーはすべて端末内のみで参照され、外部送信されません。地域慣習・宗派・ご親族の決まりにより異なる場合があり、正式な法律・税務意見ではありません。",
-    "helpSource": "参照基準：日本の一般的な冠婚葬祭慣習および大字（だいじ）漢数字表記。"
+    "helpSource": "参照基準：日本の一般的な冠婚葬祭慣習および大字（だいじ）漢数字表記。",
+    "shareApp": "このアプリを共有"
   }
 };
 
