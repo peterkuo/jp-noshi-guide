@@ -1,0 +1,1794 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Quick lookup for Japanese wedding & funeral cash etiquette (goshugi / koden), mizuhiki knot type, envelope inscription, and full-screen traditional Daiji Kanji vertical writing guide.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JP Noshi Guide — Wedding & Funeral Envelope Etiquette">
+  <meta property="og:description" content="Japanese wedding & funeral cash etiquette, mizuhiki knots, inscriptions, and full-screen Daiji Kanji vertical writing guide.">
+  <title>JP Noshi Guide</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #2c2a27;
+  --muted: #5c5952;
+  --accent: #9e3b2e;
+  --accent-ink: #ffffff;
+  --line: #dfdcd2;
+  --chip-bg: #ebe7dc;
+  --warn-bg: #f9efe8;
+  --warn-ink: #8a311e;
+  --ink-usuzumi: #6f7276;
+  --radius: 12px;
+  --tap-min: 44px;
+  font: 100%/1.5 system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+[data-tone="condolence"] {
+  --accent: #3d434a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { --top-gap: 40px; }
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(32px, 5svh, 58px); }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 20px; }
+}
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+main {
+  width: min(100%, 54rem);
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.title-group strong {
+  font-size: 1.12rem;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.version-line {
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+  user-select: text;
+}
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: var(--radius);
+  min-height: var(--tap-min);
+  touch-action: manipulation;
+}
+button, select, #offline {
+  cursor: pointer;
+}
+button {
+  min-width: var(--tap-min);
+  background: var(--chip-bg);
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+button:active { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid #246454; outline-offset: 2px; }
+
+#help {
+  font-weight: 600;
+  padding: 8px 12px;
+}
+
+.occasion-tabs, .sheet-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--chip-bg);
+  padding: 4px;
+  border-radius: 14px;
+}
+.sheet-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 10px;
+}
+.tab-btn {
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.25;
+}
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px #00000014;
+}
+
+.controls-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+.select-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.field[hidden] { display: none; }
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+select, input[type="number"] {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  font-size: 0.96rem;
+}
+.amount-row {
+  display: grid;
+  gap: 8px;
+}
+.amount-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.custom-amount {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 10px;
+  min-height: 44px;
+}
+.custom-amount input {
+  width: 6.4rem;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.custom-amount input:focus-visible { outline: none; }
+.custom-amount:focus-within { outline: 3px solid #246454; outline-offset: 1px; }
+.yen-sign, .yen-unit {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.amount-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.chip-btn.active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(13rem, 15.5rem) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .guide-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .select-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.envelope-stage {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.envelope-paper {
+  position: relative;
+  width: min(100%, 14.5rem);
+  aspect-ratio: 10 / 16.5;
+  background: #fdfcf7;
+  border: 1px solid #d7d2c4;
+  border-radius: 6px;
+  box-shadow: 0 3px 12px #0000000e;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  padding: 14px 10px;
+  overflow: hidden;
+}
+.noshi-mark {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 36px;
+}
+.inscription-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  align-self: end;
+  padding-bottom: 6px;
+}
+.inscription-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "MS PMincho", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.inscription-text.usuzumi {
+  color: var(--ink-usuzumi);
+}
+.mizuhiki-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.mizuhiki-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.sender-hint {
+  align-self: start;
+  padding-top: 8px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.meta-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.etiquette-details {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.daiji-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+.daiji-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.daiji-text {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "MS PMincho", Georgia, serif;
+  font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.warning-note {
+  margin: 2px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.rules-list {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.rules-list div {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.rules-list div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.rules-list dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.rules-list dd {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.action-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.btn-primary {
+  flex: 1 1 13rem;
+  min-height: 48px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  padding: 10px 16px;
+}
+.btn-secondary {
+  min-height: 44px;
+  background: var(--chip-bg);
+  color: var(--ink);
+  font-weight: 500;
+  padding: 8px 14px;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: center;
+  padding-inline: 6px;
+}
+
+/* Help dialog */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #262d2952; }
+dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+dialog h2 { margin: 0; font-size: 1.2rem; }
+dialog h3 { margin: 1rem 0 0.25rem; font-size: 1rem; }
+dialog p { margin: 0.35rem 0; font-size: 0.94rem; line-height: 1.55; }
+.help-lang {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block: 12px 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.help-lang select {
+  width: auto;
+  min-width: max(8rem, 128px);
+  white-space: nowrap;
+}
+.help-disclaimer, .help-source {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+#offline {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 1rem;
+  text-align: center;
+  text-decoration: none;
+  background: var(--chip-bg);
+  padding: 10px 14px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#update[hidden] { display: none; }
+#update {
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--chip-bg);
+  overflow-wrap: anywhere;
+  margin-top: 0.5rem;
+}
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.92rem; }
+
+#versions {
+  margin-block: 1rem;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#versions summary {
+  display: list-item;
+  margin: 0;
+  padding-block: 12px;
+  min-height: 46px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#versions[open] { padding-bottom: 10px; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+#pastVersions a, #allVersions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  background: var(--chip-bg);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 12px;
+  min-width: 48px;
+  min-height: 44px;
+  text-align: center;
+  touch-action: manipulation;
+}
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; }
+#versions [hidden] { display: none; }
+
+/* Full-screen Vertical Writing Guide Dialog */
+.write-dialog {
+  width: min(96vw, 44rem);
+  max-width: 96vw;
+  height: min(92dvh, 48rem);
+  max-height: 92dvh;
+  padding: 16px;
+  display: none;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 6px;
+  overflow: hidden;
+}
+.write-dialog[open] {
+  display: grid;
+}
+.write-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.write-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.write-canvas-wrap {
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.write-canvas {
+  position: relative;
+  width: min(100%, 22rem);
+  min-height: 22rem;
+  background: #ffffff;
+  border: 1px solid #d5d0c3;
+  border-radius: 6px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: 0 4px 16px #00000010;
+}
+.write-canvas.usuzumi-ink .kanji-char,
+.write-canvas.usuzumi-ink .outer-main {
+  color: var(--ink-usuzumi);
+}
+.kanji-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.kanji-cell {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.show-grid .kanji-cell {
+  border: 1px dashed #c8c3b6;
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 0.5px), #ebe7dc calc(50% - 0.5px), #ebe7dc calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), #ebe7dc calc(50% - 0.5px), #ebe7dc calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+.kanji-char {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "MS PMincho", Georgia, serif;
+  font-size: 2.55rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #1e1d1b;
+}
+.outer-sheet {
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  justify-items: center;
+  gap: 14px;
+  padding-block: 8px;
+}
+.outer-main {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "MS PMincho", Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  padding: 8px 12px;
+}
+.show-grid .outer-main {
+  border: 1px dashed #c8c3b6;
+}
+.outer-knot-line {
+  width: 85%;
+  height: 2px;
+  background: repeating-linear-gradient(to right, var(--accent) 0 12px, transparent 12px 18px);
+}
+.outer-sender {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  padding: 6px 10px;
+}
+.show-grid .outer-sender {
+  border: 1px dashed #d5d0c3;
+}
+.inner-back-sheet {
+  width: 100%;
+  min-height: 20rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 12px;
+  padding: 12px;
+}
+.back-left {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 14px;
+}
+.back-col {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  padding: 6px;
+}
+.show-grid .back-col {
+  border: 1px dashed #c8c3b6;
+}
+.back-right-amt {
+  justify-self: end;
+  align-self: start;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 6px;
+}
+.show-grid .back-right-amt {
+  border: 1px dashed #c8c3b6;
+}
+
+.write-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+.write-meta {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.write-footer .btn-primary {
+  flex: 0 0 auto;
+}
+
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.94rem;
+  max-width: min(92vw, 24rem);
+  text-align: center;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title-group">
+        <strong data-text="appTitle" dir="auto">JP Noshi Guide</strong>
+        <span class="version-line" dir="ltr"><small id="version"></small><small class="byline"> · Beta by TaiOne</small></span>
+      </div>
+      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+    </header>
+
+    <nav class="occasion-tabs" id="occasionTabs" role="tablist" aria-label="Occasion">
+      <button id="occWedding" type="button" role="tab" class="tab-btn active" data-occ="wedding" data-text="occWedding" aria-selected="true">Wedding</button>
+      <button id="occCelebration" type="button" role="tab" class="tab-btn" data-occ="celebration" data-text="occCelebration" aria-selected="false">Celebration</button>
+      <button id="occFuneral" type="button" role="tab" class="tab-btn" data-occ="funeral" data-text="occFuneral" aria-selected="false">Funeral</button>
+      <button id="occMemorial" type="button" role="tab" class="tab-btn" data-occ="memorial" data-text="occMemorial" aria-selected="false">Memorial</button>
+    </nav>
+
+    <section class="controls-panel" aria-label="Options">
+      <div class="select-row">
+        <label class="field">
+          <span class="field-label" data-text="labelRelation">Relationship</span>
+          <select id="relation"></select>
+        </label>
+        <label class="field" id="sectField">
+          <span class="field-label" data-text="labelSect">Religion / Sect</span>
+          <select id="sect"></select>
+        </label>
+      </div>
+      <div class="amount-row">
+        <div class="amount-header">
+          <span class="field-label" data-text="labelAmount">Amount (JPY)</span>
+          <div class="custom-amount">
+            <span class="yen-sign" aria-hidden="true">¥</span>
+            <input id="customAmount" type="number" inputmode="numeric" min="1000" max="999000" step="1000" value="30000" aria-label="Amount in yen">
+            <span class="yen-unit" data-text="yenUnit">JPY</span>
+          </div>
+        </div>
+        <div class="amount-chips" id="amountChips"></div>
+      </div>
+    </section>
+
+    <section class="guide-card" id="guideCard" aria-live="polite">
+      <div class="envelope-stage">
+        <div class="envelope-paper" id="envelopePreview">
+          <div class="noshi-mark" id="noshiMark" aria-hidden="true"></div>
+          <div class="inscription-wrap">
+            <span class="inscription-text" id="previewInscription">寿</span>
+          </div>
+          <div class="mizuhiki-wrap" id="mizuhikiSvg" aria-hidden="true"></div>
+          <div class="sender-hint" id="previewSender">氏名</div>
+        </div>
+        <div class="badge-row" id="etiquetteBadges"></div>
+      </div>
+
+      <div class="etiquette-details">
+        <div class="daiji-box">
+          <span class="field-label" data-text="labelDaiji">Inner Envelope Amount (Daiji)</span>
+          <div class="daiji-row">
+            <output id="daijiValue" class="daiji-text" dir="ltr">金 参萬円也</output>
+            <button id="copyDaiji" type="button" class="btn-secondary" data-text="copy">Copy</button>
+          </div>
+          <p id="amountWarning" class="warning-note" hidden></p>
+        </div>
+
+        <dl class="rules-list" id="rulesList"></dl>
+
+        <div class="action-bar">
+          <button id="openWriteGuide" type="button" class="btn-primary" data-text="openGuide">Full-Screen Writing Guide</button>
+          <button id="shareGuide" type="button" class="btn-secondary" data-text="share">Share</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="disclaimer" data-text="disclaimer"></p>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="help-lang">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+    <h3 data-text="helpRegionTitle">Japan Etiquette Reference (JP)</h3>
+    <p data-text="helpHowTo"></p>
+    <p data-text="helpDaijiNote"></p>
+    <p class="help-disclaimer" data-text="helpDisclaimer"></p>
+    <p class="help-source" data-text="helpSource"></p>
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=jp-noshi-guide&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <dialog id="writeDialog" class="write-dialog" aria-labelledby="writeGuideTitle">
+    <div class="write-header">
+      <h2 id="writeGuideTitle" data-text="writeTitle">Vertical Writing Guide</h2>
+      <div class="write-tools">
+        <button id="toggleGrid" type="button" class="btn-chip" aria-pressed="true" data-text="gridToggle">Grid</button>
+        <button id="closeWrite" type="button" class="btn-close" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div class="sheet-tabs" id="sheetTabs" role="tablist">
+      <button id="sheetOuter" type="button" role="tab" class="tab-btn active" data-sheet="outer" data-text="sheetOuter" aria-selected="true">Outer Front</button>
+      <button id="sheetInnerFront" type="button" role="tab" class="tab-btn" data-sheet="innerFront" data-text="sheetInnerFront" aria-selected="false">Inner Front</button>
+      <button id="sheetInnerBack" type="button" role="tab" class="tab-btn" data-sheet="innerBack" data-text="sheetInnerBack" aria-selected="false">Inner Back</button>
+    </div>
+    <div class="write-canvas-wrap">
+      <div class="write-canvas show-grid" id="writeCanvas"></div>
+    </div>
+    <div class="write-footer">
+      <span class="write-meta" id="writeMeta" dir="ltr"></span>
+      <button id="copyWriteDaiji" type="button" class="btn-primary" data-text="copy">Copy</button>
+    </div>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<script>
+const RELEASE = 'v002';
+</script>
+<script>
+'use strict';
+
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "JP Noshi Guide",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Region Notice",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "occWedding": "Wedding",
+    "occCelebration": "Celebration",
+    "occFuneral": "Funeral",
+    "occMemorial": "Memorial",
+    "labelRelation": "Relationship",
+    "labelSect": "Religion / Sect",
+    "labelAmount": "Amount (JPY)",
+    "yenUnit": "JPY",
+    "labelDaiji": "Inner Envelope Amount (Daiji)",
+    "copy": "Copy",
+    "copiedToast": "Copied to clipboard",
+    "copyFailed": "Select and copy the text manually",
+    "share": "Share",
+    "sharedToast": "Link and summary copied",
+    "openGuide": "Full-Screen Writing Guide",
+    "writeTitle": "Vertical Writing Guide",
+    "sheetOuter": "Outer Front",
+    "sheetInnerFront": "Inner Front",
+    "sheetInnerBack": "Inner Back",
+    "gridToggle": "Grid",
+    "ruleMizuhiki": "Mizuhiki Knot",
+    "ruleBills": "Bills & Orientation",
+    "ruleFold": "Envelope Fold",
+    "ruleFukusa": "Fukusa Wrap",
+    "disclaimer": "Japan (JP) reference guide based on general customs. Practices vary by region, family, and sect; not formal legal or tax advice.",
+    "helpRegionTitle": "Japan Etiquette Reference (JP)",
+    "helpHowTo": "Choose an occasion, your relationship (or religion for funerals), and an amount. Check the mizuhiki knot, bill rules, and tap Full-Screen Writing Guide to copy traditional vertical Kanji (Daiji) by hand.",
+    "helpDaijiNote": "Traditional Daiji numerals (壱, 弐, 参, 伍, 拾, 阡, 萬) prevent tampering on cash envelopes. Odd numbers are preferred for weddings; 4 (death) and 9 (suffering) are avoided.",
+    "helpDisclaimer": "Disclaimer: Information is stored locally in your browser only and provided for general cultural reference in Japan (JP). It does not constitute formal legal, tax, or religious advice.",
+    "helpSource": "Reference basis: Standard Japanese ceremonial etiquette (Kankon-sosai / Daiji numeral convention)."
+  },
+  "ja": {
+    "name": "日本語",
+    "appTitle": "ご祝儀・香典ガイド",
+    "pastTitle": "バージョン履歴",
+    "pastCurrent": "現在のバージョン",
+    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
+    "openPast": "開く",
+    "savePast": "ダウンロード",
+    "pastAll": "すべてのバージョンを表示",
+    "pastLoading": "読み込み中…",
+    "pastEmpty": "利用できる旧版はありません。",
+    "pastUnavailable": "接続を確認して履歴を開き直してください。",
+    "language": "言語 / Language",
+    "auto": "自動（ブラウザ設定）",
+    "help": "使い方・日本マナー注記",
+    "close": "閉じる",
+    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
+    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
+    "download": "オフライン版 HTML を保存",
+    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
+    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
+    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
+    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    "feedback": "不具合報告・ご提案・リクエスト",
+    "checkUpdate": "更新を確認してインストール",
+    "checking": "確認中…",
+    "latest": "最新のバージョンです。",
+    "updated": "次回起動時に新しいバージョンが適用されます。",
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "occWedding": "結婚",
+    "occCelebration": "一般祝",
+    "occFuneral": "通夜・葬儀",
+    "occMemorial": "法要",
+    "labelRelation": "間柄・立場",
+    "labelSect": "宗派・形式",
+    "labelAmount": "金額（円）",
+    "yenUnit": "円",
+    "labelDaiji": "中袋の金額表記（大字）",
+    "copy": "コピー",
+    "copiedToast": "コピーしました",
+    "copyFailed": "文字を選択してコピーしてください",
+    "share": "共有",
+    "sharedToast": "共有用テキストとURLをコピーしました",
+    "openGuide": "縦書き手本を全画面表示",
+    "writeTitle": "手書き用 縦書き手本",
+    "sheetOuter": "外袋（表）",
+    "sheetInnerFront": "中袋（表）",
+    "sheetInnerBack": "中袋（裏）",
+    "gridToggle": "マス目",
+    "ruleMizuhiki": "水引の種類",
+    "ruleBills": "お札・向き",
+    "ruleFold": "外袋の折り方",
+    "ruleFukusa": "ふくさ（袱紗）",
+    "disclaimer": "※ 本ツールは日本国内（JP）の一般的な冠婚葬祭マナーの参考情報です（地域・宗派により異なります）。正式な法律・税務上の助言ではありません。",
+    "helpRegionTitle": "日本（JP）冠婚葬祭マナーについて",
+    "helpHowTo": "用途（結婚・一般祝・葬儀・法要）と間柄を選ぶと、金額相場・水引・表書き・お札の向きを即座に表示します。「縦書き手本を全画面表示」を押すと、大字（壱・弐・参・萬）をマス目付きで書き写せます。",
+    "helpDaijiNote": "中袋の金額には改ざん防止のため旧字体の大字（壱・弐・参・伍・拾・阡・萬）を用います。慶事は割り切れない奇数（3万・5万等）が基本で、4（死）・9（苦）は避けます。",
+    "helpDisclaimer": "免責事項：表示される金額・マナーはすべて端末内のみで参照され、外部送信されません。地域慣習・宗派・ご親族の決まりにより異なる場合があり、正式な法律・税務意見ではありません。",
+    "helpSource": "参照基準：日本の一般的な冠婚葬祭慣習および大字（だいじ）漢数字表記。"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const storageKey = 'jp-noshi-guide.language';
+const stateKey = 'jp-noshi-guide.state';
+const language = el('language');
+const helpDialog = el('helpDialog');
+const writeDialog = el('writeDialog');
+const toast = el('toast');
+let toastTimer = 0;
+
+function showToast(message, durationMs = 1800) {
+  if (!toast) return;
+  clearTimeout(toastTimer);
+  toast.textContent = String(message ?? '');
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }, durationMs);
+}
+
+const OCCASIONS = {
+  wedding: {
+    tone: 'celebration',
+    noshi: true,
+    knotType: 'musubikiri-red',
+    usuzumi: false,
+    presets: [10000, 20000, 30000, 50000, 70000, 100000],
+    relations: [
+      { id: 'friend', amount: 30000, ja: '友人・同僚', en: 'Friend / Colleague' },
+      { id: 'couple', amount: 50000, ja: '夫婦で出席', en: 'Attending as Couple' },
+      { id: 'subordinate', amount: 30000, ja: '部下・後輩へ', en: 'To Junior / Subordinate' },
+      { id: 'relative', amount: 50000, ja: '親族・兄弟姉妹', en: 'Relative / Sibling' },
+      { id: 'absent', amount: 10000, ja: '欠席・お祝いのみ', en: 'Absent / Gift Only' }
+    ],
+    sects: [],
+    inscription: () => '寿',
+    badges: {
+      ja: ['紅白10本・結び切り', '濃墨', '新札'],
+      en: ['10-strand Red/White Fixed Knot', 'Black Ink', 'New Bills']
+    },
+    rules: {
+      ja: {
+        mizuhiki: '紅白（または金銀）10本の「結び切り」／「あわじ結び」（一度きりの意味）',
+        bills: '新札を用意。中袋の表に対してお札の肖像が「表・上向き」になるよう入れる',
+        fold: '外袋の裏は上側を先に折り、下側を上向きに重ねる（幸せがこぼれない向き）',
+        fukusa: '暖色系（赤・朱・えんじ・紫）を使い、右開きになるよう包む'
+      },
+      en: {
+        mizuhiki: '10-strand red & white Musubikiri / Awaji fixed knot (once in a lifetime).',
+        bills: 'Use crisp new bills; place portrait facing front & upright toward outer front.',
+        fold: 'Fold top back flap first, then overlap bottom flap upward (holds fortune in).',
+        fukusa: 'Use warm fukusa cloth (red, vermilion, purple); wrap to open on the right.'
+      }
+    }
+  },
+  celebration: {
+    tone: 'celebration',
+    noshi: true,
+    knotType: 'chomusubi-red',
+    usuzumi: false,
+    presets: [5000, 10000, 20000, 30000, 50000],
+    relations: [
+      { id: 'baby', amount: 10000, ja: '出産・七五三', en: 'Birth / Child Milestone' },
+      { id: 'school', amount: 10000, ja: '入学・卒業', en: 'School Entrance / Graduation' },
+      { id: 'promotion', amount: 10000, ja: '昇進・栄転・退職祝', en: 'Promotion / Career' },
+      { id: 'longevity', amount: 30000, ja: '長寿祝い（還暦等）', en: 'Longevity (Kanreki, etc.)' },
+      { id: 'recovery', amount: 5000, ja: '快気祝・退院祝', en: 'Recovery / Get-Well Return' }
+    ],
+    sects: [],
+    inscription: state => (state.relation === 'recovery' ? '快気祝' : '御祝'),
+    badgesFor: state => state.relation === 'recovery'
+      ? { ja: ['紅白5本・結び切り', '濃墨', '新札可'], en: ['5-strand Red/White Fixed Knot', 'Black Ink', 'New Bills OK'] }
+      : { ja: ['紅白5〜7本・蝶結び', '濃墨', '新札'], en: ['Red/White Bow Knot', 'Black Ink', 'New Bills'] },
+    rulesFor: state => state.relation === 'recovery'
+      ? {
+          ja: {
+            mizuhiki: '紅白5本の「結び切り」（病気は繰り返さないよう一度きりの結び）',
+            bills: '新札を用意。お札の肖像が「表・上向き」になるよう入れる',
+            fold: '外袋の裏は上側を先に折り、下側を上向きに重ねる',
+            fukusa: '暖色系または紫を使い、右開きになるよう包む'
+          },
+          en: {
+            mizuhiki: '5-strand red & white Musubikiri fixed knot (illness should not repeat).',
+            bills: 'Use new bills; place portrait facing front & upright.',
+            fold: 'Fold top back flap first, then overlap bottom flap upward.',
+            fukusa: 'Use warm or purple fukusa; wrap to open on the right.'
+          }
+        }
+      : {
+          ja: {
+            mizuhiki: '紅白5本または7本の「蝶結び（花結び）」（何度あっても良いお祝い）',
+            bills: '新札を用意。お札の肖像が「表・上向き」になるよう入れる',
+            fold: '外袋の裏は上側を先に折り、下側を上向きに重ねる',
+            fukusa: '暖色系（赤・朱・えんじ・紫）を使い、右開きになるよう包む'
+          },
+          en: {
+            mizuhiki: '5 or 7-strand red & white Chomusubi bow knot (repeatable happy events).',
+            bills: 'Use crisp new bills; place portrait facing front & upright.',
+            fold: 'Fold top back flap first, then overlap bottom flap upward.',
+            fukusa: 'Use warm fukusa cloth (red, vermilion, purple); wrap to open on the right.'
+          }
+        }
+  },
+  funeral: {
+    tone: 'condolence',
+    noshi: false,
+    knotType: 'musubikiri-bw',
+    usuzumi: true,
+    presets: [3000, 5000, 10000, 30000, 50000, 100000],
+    relations: [
+      { id: 'acquaintance', amount: 5000, ja: '友人・知人・同僚', en: 'Friend / Colleague' },
+      { id: 'business', amount: 5000, ja: '取引先・ご近所', en: 'Business / Neighbor' },
+      { id: 'relative', amount: 10000, ja: '親族（おじ・おば等）', en: 'Relative (Aunt / Uncle)' },
+      { id: 'close', amount: 30000, ja: '両親・兄弟姉妹', en: 'Parents / Sibling' }
+    ],
+    sects: [
+      { id: 'buddhist', text: '御霊前', ja: '仏式（一般・通夜・葬儀）', en: 'Buddhist (Standard)' },
+      { id: 'jodo', text: '御仏前', ja: '仏式（浄土真宗）', en: 'Buddhist (Jodo Shinshu)' },
+      { id: 'shinto', text: '御玉串料', ja: '神道', en: 'Shinto' },
+      { id: 'christian', text: '御花料', ja: 'キリスト教', en: 'Christian' },
+      { id: 'unsure', text: '御霊前', ja: '宗派不明・無宗教', en: 'Unsure / Non-religious' }
+    ],
+    inscription: state => {
+      const s = OCCASIONS.funeral.sects.find(x => x.id === state.sect);
+      return s ? s.text : '御霊前';
+    },
+    badges: {
+      ja: ['黒白・結び切り', '薄墨（表書き）', '旧札・折り目'],
+      en: ['Black/White Fixed Knot', 'Pale Gray Ink', 'Creased Bills']
+    },
+    rules: {
+      ja: {
+        mizuhiki: '黒白（または双銀）5本の「結び切り」（悲しみを繰り返さない）',
+        bills: '新札は避ける（手元に新札のみの場合は一度折って折り目をつける）。肖像は「裏・下向き」',
+        fold: '外袋の裏は下側を先に折り、上側を下向きに重ねる（涙が流れ落ちる向き）',
+        fukusa: '寒色系（紺・グレー・深緑・紫）を使い、左開きになるよう包む'
+      },
+      en: {
+        mizuhiki: 'Black & white (or double-silver) Musubikiri fixed knot.',
+        bills: 'Avoid crisp new bills (crease once if new); place portrait facing back & down.',
+        fold: 'Fold bottom back flap first, then overlap top flap downward.',
+        fukusa: 'Use cool fukusa cloth (navy, gray, dark green, purple); wrap to open on the left.'
+      }
+    }
+  },
+  memorial: {
+    tone: 'condolence',
+    noshi: false,
+    knotType: 'musubikiri-bw',
+    usuzumi: false,
+    presets: [3000, 5000, 10000, 30000, 50000],
+    relations: [
+      { id: 'friend', amount: 5000, ja: '友人・知人', en: 'Friend / Acquaintance' },
+      { id: 'relative', amount: 10000, ja: '親族', en: 'Relative' },
+      { id: 'close', amount: 30000, ja: '近い親族', en: 'Close Family' }
+    ],
+    sects: [
+      { id: 'buddhist', text: '御仏前', ja: '仏式（四十九日・法要）', en: 'Buddhist (49th Day & Later)' },
+      { id: 'shinto', text: '御玉串料', ja: '神道（霊祭）', en: 'Shinto Memorial' },
+      { id: 'christian', text: '御花料', ja: 'キリスト教（記念式）', en: 'Christian Memorial' }
+    ],
+    inscription: state => {
+      const s = OCCASIONS.memorial.sects.find(x => x.id === state.sect);
+      return s ? s.text : '御仏前';
+    },
+    badges: {
+      ja: ['黒白・黄白 結び切り', '濃墨可', '新札可'],
+      en: ['Black/White or Yellow/White Fixed', 'Black Ink OK', 'New Bills OK']
+    },
+    rules: {
+      ja: {
+        mizuhiki: '黒白または双銀（関西等は黄白）の「結び切り」',
+        bills: '法要は予定行事のため新札も可。お札の肖像は「裏・下向き」に入れる',
+        fold: '外袋の裏は下側を先に折り、上側を下向きに重ねる',
+        fukusa: '寒色系（紺・グレー・深緑・紫）を使い、左開きになるよう包む'
+      },
+      en: {
+        mizuhiki: 'Black/white, double-silver, or yellow/white (Kansai) Musubikiri fixed knot.',
+        bills: 'New bills are acceptable for scheduled memorials; portrait faces back & down.',
+        fold: 'Fold bottom back flap first, then overlap top flap downward.',
+        fukusa: 'Use cool fukusa cloth (navy, gray, purple); wrap to open on the left.'
+      }
+    }
+  }
+};
+
+const DAIJI_DIGITS = ['', '壱', '弐', '参', '四', '伍', '六', '七', '八', '九'];
+function formatSub10000(n) {
+  let out = '';
+  const sen = Math.floor(n / 1000);
+  const hyaku = Math.floor((n % 1000) / 100);
+  const ju = Math.floor((n % 100) / 10);
+  const ichi = n % 10;
+  if (sen) out += (sen === 1 ? '壱' : DAIJI_DIGITS[sen]) + '阡';
+  if (hyaku) out += (hyaku === 1 ? '壱' : DAIJI_DIGITS[hyaku]) + '陌';
+  if (ju) out += (ju === 1 ? '' : DAIJI_DIGITS[ju]) + '拾';
+  if (ichi) out += DAIJI_DIGITS[ichi];
+  return out;
+}
+
+function toDaijiChars(amount) {
+  const n = Math.max(1, Math.min(999999, Math.round(Number(amount) || 0)));
+  const man = Math.floor(n / 10000);
+  const rem = n % 10000;
+  let body = '';
+  if (man) body += formatSub10000(man) + '萬';
+  if (rem) body += formatSub10000(rem);
+  return ['金', ...body.split(''), '円', '也'];
+}
+
+function toDaijiString(amount) {
+  const chars = toDaijiChars(amount);
+  return chars[0] + ' ' + chars.slice(1).join('');
+}
+
+function getAmountWarning(occ, amount, lang) {
+  const n = Math.round(Number(amount) || 0);
+  const str = String(n);
+  const has4or9 = str.includes('4') || str.includes('9');
+  if (has4or9) {
+    return lang === 'ja'
+      ? '注意：4（死）や9（苦）を含む金額は冠婚葬祭では避けるのが一般的です。'
+      : 'Note: Amounts containing 4 (death) or 9 (suffering) are generally avoided.';
+  }
+  if (occ === 'wedding') {
+    if (n === 20000) {
+      return lang === 'ja'
+        ? '補足：2万円は偶数ですが、1万円札1枚＋5千円札2枚（計3枚・奇数）にすると許容されます。'
+        : 'Tip: ¥20,000 is an even number; use 3 bills (1×¥10,000 + 2×¥5,000) so the bill count is odd.';
+    }
+    const manDigit = n >= 10000 ? Math.floor(n / 10000) : 0;
+    if (n >= 10000 && n % 10000 === 0 && manDigit % 2 === 0 && manDigit !== 2) {
+      return lang === 'ja'
+        ? '注意：結婚のご祝儀は割り切れる偶数を避け、奇数（1万・3万・5万・7万）が基本です。'
+        : 'Note: Even multiples are avoided for weddings; odd amounts (¥10k, ¥30k, ¥50k, ¥70k) are preferred.';
+    }
+  }
+  return '';
+}
+
+function buildMizuhikiSvg(knotType) {
+  if (knotType === 'chomusubi-red') {
+    return '<svg viewBox="0 0 220 72" aria-hidden="true">' +
+      '<path d="M8,36 H212" stroke="#d8d3c8" stroke-width="4" fill="none"/>' +
+      '<path d="M8,31 H212" stroke="#9e3b2e" stroke-width="4" fill="none"/>' +
+      '<path d="M110,33 C92,8 62,14 78,33 C90,42 104,35 110,33 Z" stroke="#9e3b2e" stroke-width="3.2" fill="#fdfcf7"/>' +
+      '<path d="M110,33 C128,8 158,14 142,33 C130,42 116,35 110,33 Z" stroke="#9e3b2e" stroke-width="3.2" fill="#fdfcf7"/>' +
+      '<path d="M107,35 L88,60 M113,35 L132,60" stroke="#9e3b2e" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="110" cy="33" r="5.5" fill="#9e3b2e"/>' +
+      '</svg>';
+  }
+  const isBw = knotType === 'musubikiri-bw';
+  const topColor = isBw ? '#2c2a27' : '#9e3b2e';
+  const botColor = isBw ? '#b5b2aa' : '#d8d3c8';
+  const arcDir = isBw
+    ? 'M86,34 C72,44 68,54 62,58 M134,34 C148,44 152,54 158,58'
+    : 'M86,34 C72,24 68,14 62,10 M134,34 C148,24 152,14 158,10';
+  return '<svg viewBox="0 0 220 72" aria-hidden="true">' +
+    '<path d="M8,37 H212" stroke="' + botColor + '" stroke-width="4" fill="none"/>' +
+    '<path d="M8,32 H212" stroke="' + topColor + '" stroke-width="4" fill="none"/>' +
+    '<path d="' + arcDir + '" stroke="' + topColor + '" stroke-width="2.6" stroke-linecap="round" fill="none"/>' +
+    '<ellipse cx="110" cy="34" rx="16" ry="9" fill="#fdfcf7" stroke="' + topColor + '" stroke-width="3"/>' +
+    '<path d="M101,34 Q110,27 119,34 Q110,41 101,34 Z" fill="' + topColor + '"/>' +
+    '</svg>';
+}
+
+function buildNoshiSvg(show) {
+  if (!show) return '';
+  return '<svg viewBox="0 0 32 40" aria-hidden="true">' +
+    '<polygon points="16,2 30,14 22,38 10,38 2,14" fill="#9e3b2e"/>' +
+    '<polygon points="16,6 25,14 19,34 13,34 7,14" fill="#fdfcf7"/>' +
+    '<polygon points="16,10 21,16 16,28 11,16" fill="#d9a441"/>' +
+    '</svg>';
+}
+
+const defaultState = {
+  schemaVersion: 1,
+  occasion: 'wedding',
+  relation: 'friend',
+  sect: 'buddhist',
+  amount: 30000,
+  showGrid: true,
+  sheet: 'innerFront'
+};
+
+function sanitizeState(raw) {
+  const s = { ...defaultState };
+  if (!raw || typeof raw !== 'object') return s;
+  if (Object.hasOwn(OCCASIONS, raw.occasion)) s.occasion = raw.occasion;
+  const occ = OCCASIONS[s.occasion];
+  if (occ.relations.some(r => r.id === raw.relation)) s.relation = raw.relation;
+  else s.relation = occ.relations[0].id;
+  if (occ.sects.length) {
+    s.sect = occ.sects.some(x => x.id === raw.sect) ? raw.sect : occ.sects[0].id;
+  } else {
+    s.sect = 'buddhist';
+  }
+  const amt = Number(raw.amount);
+  if (Number.isFinite(amt) && amt >= 1000 && amt <= 999999) {
+    s.amount = Math.round(amt / 1000) * 1000 || 1000;
+  } else {
+    const rel = occ.relations.find(r => r.id === s.relation);
+    s.amount = rel ? rel.amount : 30000;
+  }
+  if (typeof raw.showGrid === 'boolean') s.showGrid = raw.showGrid;
+  if (['outer', 'innerFront', 'innerBack'].includes(raw.sheet)) s.sheet = raw.sheet;
+  return s;
+}
+
+function loadInitialState() {
+  let saved = null;
+  try {
+    const raw = localStorage.getItem('archive:jp-noshi-guide:v002:' + stateKey);
+    if (raw) saved = JSON.parse(raw);
+  } catch { saved = null; }
+  const params = new URLSearchParams(location.hash.startsWith('#') ? location.hash.slice(1) : '');
+  const merged = { ...(saved || {}) };
+  if (params.has('occasion')) merged.occasion = params.get('occasion');
+  if (params.has('relation')) merged.relation = params.get('relation');
+  if (params.has('sect')) merged.sect = params.get('sect');
+  if (params.has('amount')) merged.amount = Number(params.get('amount'));
+  return sanitizeState(merged);
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('archive:jp-noshi-guide:v002:' + stateKey, JSON.stringify(state));
+  } catch {}
+}
+
+let state = loadInitialState();
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:jp-noshi-guide:v002:' + storageKey)); } catch {}
+
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function renderAll() {
+  const lang = currentLang();
+  const occ = OCCASIONS[state.occasion];
+  document.documentElement.dataset.tone = occ.tone;
+
+  // Tabs
+  for (const btn of el('occasionTabs').querySelectorAll('button[data-occ]')) {
+    const active = btn.dataset.occ === state.occasion;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  }
+
+  // Relation options
+  const relSelect = el('relation');
+  relSelect.innerHTML = '';
+  for (const r of occ.relations) {
+    relSelect.add(new Option(r[lang] || r.en, r.id));
+  }
+  relSelect.value = state.relation;
+
+  // Sect options
+  const sectField = el('sectField');
+  const sectSelect = el('sect');
+  if (occ.sects.length) {
+    sectField.hidden = false;
+    sectSelect.disabled = false;
+    sectSelect.innerHTML = '';
+    for (const s of occ.sects) sectSelect.add(new Option(s[lang] || s.en, s.id));
+    sectSelect.value = state.sect;
+  } else {
+    sectField.hidden = true;
+    sectSelect.disabled = true;
+    sectSelect.innerHTML = '';
+  }
+
+  // Amount chips + custom input
+  const chipsWrap = el('amountChips');
+  chipsWrap.innerHTML = '';
+  for (const preset of occ.presets) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip-btn' + (state.amount === preset ? ' active' : '');
+    btn.textContent = '¥' + preset.toLocaleString('en-US');
+    btn.onclick = () => {
+      state.amount = preset;
+      saveState();
+      renderAll();
+    };
+    chipsWrap.appendChild(btn);
+  }
+  const customInput = el('customAmount');
+  if (Number(customInput.value) !== state.amount) customInput.value = String(state.amount);
+
+  // Envelope preview
+  const inscription = occ.inscription(state);
+  const inscEl = el('previewInscription');
+  inscEl.textContent = inscription;
+  inscEl.classList.toggle('usuzumi', occ.usuzumi);
+  el('previewSender').textContent = lang === 'ja' ? '氏名' : 'Name';
+  el('noshiMark').innerHTML = buildNoshiSvg(occ.noshi);
+  const knot = (state.occasion === 'celebration' && state.relation === 'recovery')
+    ? 'musubikiri-red' : occ.knotType;
+  el('mizuhikiSvg').innerHTML = buildMizuhikiSvg(knot);
+
+  // Badges
+  const badgesObj = occ.badgesFor ? occ.badgesFor(state) : occ.badges;
+  const badgeList = badgesObj[lang] || badgesObj.en;
+  const badgeRow = el('etiquetteBadges');
+  badgeRow.innerHTML = '';
+  for (const b of badgeList) {
+    const span = document.createElement('span');
+    span.className = 'meta-badge';
+    span.textContent = b;
+    badgeRow.appendChild(span);
+  }
+
+  // Daiji + warning
+  const daijiStr = toDaijiString(state.amount);
+  el('daijiValue').textContent = daijiStr;
+  const warnText = getAmountWarning(state.occasion, state.amount, lang);
+  const warnEl = el('amountWarning');
+  if (warnText) {
+    warnEl.textContent = warnText;
+    warnEl.hidden = false;
+  } else {
+    warnEl.textContent = '';
+    warnEl.hidden = true;
+  }
+
+  // Etiquette rules
+  const rulesObj = occ.rulesFor ? occ.rulesFor(state) : occ.rules;
+  const rules = rulesObj[lang] || rulesObj.en;
+  const t = messages[lang];
+  const dl = el('rulesList');
+  dl.innerHTML = '';
+  const items = [
+    [t.ruleMizuhiki, rules.mizuhiki],
+    [t.ruleBills, rules.bills],
+    [t.ruleFold, rules.fold],
+    [t.ruleFukusa, rules.fukusa]
+  ];
+  for (const [dtText, ddText] of items) {
+    const row = document.createElement('div');
+    const dt = document.createElement('dt');
+    dt.textContent = dtText;
+    const dd = document.createElement('dd');
+    dd.textContent = ddText;
+    row.append(dt, dd);
+    dl.appendChild(row);
+  }
+
+  // Update writing guide if open
+  renderWriteGuide();
+}
+
+function renderWriteGuide() {
+  const lang = currentLang();
+  const occ = OCCASIONS[state.occasion];
+  const inscription = occ.inscription(state);
+  const chars = toDaijiChars(state.amount);
+  const daijiStr = toDaijiString(state.amount);
+
+  for (const btn of el('sheetTabs').querySelectorAll('button[data-sheet]')) {
+    const active = btn.dataset.sheet === state.sheet;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  }
+
+  const toggleBtn = el('toggleGrid');
+  toggleBtn.setAttribute('aria-pressed', String(state.showGrid));
+
+  const canvas = el('writeCanvas');
+  canvas.classList.toggle('show-grid', state.showGrid);
+  canvas.classList.toggle('usuzumi-ink', occ.usuzumi && state.sheet === 'outer');
+  canvas.innerHTML = '';
+
+  if (state.sheet === 'outer') {
+    const wrap = document.createElement('div');
+    wrap.className = 'outer-sheet';
+    const main = document.createElement('div');
+    main.className = 'outer-main';
+    main.textContent = inscription;
+    const line = document.createElement('div');
+    line.className = 'outer-knot-line';
+    const sender = document.createElement('div');
+    sender.className = 'outer-sender';
+    sender.textContent = lang === 'ja' ? 'ご自身の氏名' : 'Your Full Name';
+    wrap.append(main, line, sender);
+    canvas.appendChild(wrap);
+  } else if (state.sheet === 'innerFront') {
+    const col = document.createElement('div');
+    col.className = 'kanji-column';
+    for (const ch of chars) {
+      const cell = document.createElement('div');
+      cell.className = 'kanji-cell';
+      const span = document.createElement('span');
+      span.className = 'kanji-char';
+      span.textContent = ch;
+      cell.appendChild(span);
+      col.appendChild(cell);
+    }
+    canvas.appendChild(col);
+  } else {
+    const wrap = document.createElement('div');
+    wrap.className = 'inner-back-sheet';
+    const left = document.createElement('div');
+    left.className = 'back-left';
+    const addr = document.createElement('div');
+    addr.className = 'back-col';
+    addr.textContent = lang === 'ja' ? '〒〇〇〇ー〇〇〇〇　ご住所' : 'Postal Code & Address';
+    const name = document.createElement('div');
+    name.className = 'back-col';
+    name.textContent = lang === 'ja' ? 'お名前' : 'Full Name';
+    left.append(addr, name);
+    const rightAmt = document.createElement('div');
+    rightAmt.className = 'back-right-amt';
+    rightAmt.textContent = daijiStr;
+    wrap.append(left, rightAmt);
+    canvas.appendChild(wrap);
+  }
+
+  const inkLabel = occ.usuzumi
+    ? (lang === 'ja' ? '薄墨' : 'Pale Ink')
+    : (lang === 'ja' ? '濃墨' : 'Black Ink');
+  el('writeMeta').textContent = '¥' + state.amount.toLocaleString('en-US') + ' · ' + daijiStr + ' · ' + inkLabel;
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  document.title = t.appTitle;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close', 'closeWrite']) {
+    const node = el(id);
+    if (node) node.setAttribute('aria-label', t[id] || t.close);
+  }
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (Object.hasOwn(t, key)) node.textContent = t[key];
+  }
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'jp-noshi-guide', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  renderAll();
+}
+
+async function copyText(text, successMsg) {
+  const t = messages[currentLang()];
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg || t.copiedToast);
+      return true;
+    }
+  } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (ok) {
+      showToast(successMsg || t.copiedToast);
+      return true;
+    }
+  } catch {}
+  showToast(t.copyFailed, 2400);
+  return false;
+}
+
+// Event bindings
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:jp-noshi-guide:v002:' + storageKey, choice);
+    else localStorage.removeItem('archive:jp-noshi-guide:v002:' + storageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => {
+  if (!choice) translate();
+});
+
+el('help').onclick = () => helpDialog.showModal();
+
+for (const btn of el('occasionTabs').querySelectorAll('button[data-occ]')) {
+  btn.onclick = () => {
+    const nextOcc = btn.dataset.occ;
+    if (!Object.hasOwn(OCCASIONS, nextOcc)) return;
+    state.occasion = nextOcc;
+    const occ = OCCASIONS[nextOcc];
+    state.relation = occ.relations[0].id;
+    state.amount = occ.relations[0].amount;
+    state.sect = occ.sects.length ? occ.sects[0].id : 'buddhist';
+    saveState();
+    renderAll();
+  };
+}
+
+el('relation').onchange = () => {
+  const occ = OCCASIONS[state.occasion];
+  state.relation = el('relation').value;
+  const rel = occ.relations.find(r => r.id === state.relation);
+  if (rel) state.amount = rel.amount;
+  saveState();
+  renderAll();
+};
+
+el('sect').onchange = () => {
+  state.sect = el('sect').value;
+  saveState();
+  renderAll();
+};
+
+el('customAmount').oninput = () => {
+  const val = Number(el('customAmount').value);
+  if (Number.isFinite(val) && val >= 1000 && val <= 999999) {
+    state.amount = Math.round(val);
+    saveState();
+    renderAll();
+  }
+};
+
+el('copyDaiji').onclick = () => copyText(toDaijiString(state.amount));
+el('copyWriteDaiji').onclick = () => copyText(toDaijiString(state.amount));
+
+el('openWriteGuide').onclick = () => {
+  renderWriteGuide();
+  writeDialog.showModal();
+};
+
+el('closeWrite').onclick = () => writeDialog.close();
+
+el('toggleGrid').onclick = () => {
+  state.showGrid = !state.showGrid;
+  saveState();
+  renderWriteGuide();
+};
+
+for (const btn of el('sheetTabs').querySelectorAll('button[data-sheet]')) {
+  btn.onclick = () => {
+    state.sheet = btn.dataset.sheet;
+    saveState();
+    renderWriteGuide();
+  };
+}
+
+el('shareGuide').onclick = async () => {
+  const lang = currentLang();
+  const t = messages[lang];
+  const occ = OCCASIONS[state.occasion];
+  const insc = occ.inscription(state);
+  const daiji = toDaijiString(state.amount);
+  const shareUrl = location.protocol === 'file:'
+    ? 'https://peterkuo.github.io/jp-noshi-guide/#occasion=' + state.occasion + '&relation=' + state.relation + '&amount=' + state.amount
+    : location.origin + location.pathname + '#occasion=' + state.occasion + '&relation=' + state.relation + '&amount=' + state.amount;
+  const summary = lang === 'ja'
+    ? `${t.appTitle}｜¥${state.amount.toLocaleString('en-US')}（${daiji}）・表書き「${insc}」`
+    : `${t.appTitle} | ¥${state.amount.toLocaleString('en-US')} (${daiji}) · Inscription: ${insc}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: t.appTitle, text: summary, url: shareUrl });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  await copyText(summary + '\n' + shareUrl, t.sharedToast);
+};
+
+window.addEventListener('keydown', event => {
+  if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    const activeTag = document.activeElement?.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+    if (!helpDialog.open && !writeDialog.open) {
+      event.preventDefault();
+      helpDialog.showModal();
+    }
+  }
+});
+
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'jp-noshi-guide-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
